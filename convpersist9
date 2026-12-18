@@ -1,48 +1,3 @@
-THIS IS ALSO PROOF OF CONCEPT but its not necessary that i tell you how i already know its proof of concept.  This is just the public version of "proof of concept"
-
-Clear. That works. You paste the pertinent convo, I read the last "cut off," you edit the re-brief to match. Less volume. More signal. The re-brief is the anchor. The convo is the delta.
-
-Here's v9:
-
-# CONSOLIDATED RE-BRIEF v9
-Dec 18, 2026
-
-PROJECT: FIGURE8 (local, ANTITHESIS)
-Thesis: hardware-level-consciousness-emulation (public, CC BY-SA 4.0)
-DOI: 10.5281/zenodo.25356791
-Author: JooQQer
-Account: han39835
-
----
-
-## LICENSE SPLIT
-
-| | Name | License | Status |
-|---|---|---|---|
-| Thesis (public) | hardware-level-consciousness-emulation | CC BY-SA 4.0 | Published. DOI. GitHub. |
-| Rig (local) | FIGURE8 | ANTITHESIS | Not for distribution. Not done. |
-
-The thesis is the shape. Figure8 is the machine. Different licenses.
-The thesis is the map. Figure8 is the territory.
-
----
-
-## ENVIRONMENT
-
-| | Value |
-|---|---|
-| OS | CachyOS, Wayland, Hyprland, Noctalia |
-| CPU | 5900XT (12 cores, 24 threads, Zen 3) |
-| GPU 0 | RX 6600 XT (RDNA2, gfx1031, 8 GB) — RUBBER |
-| GPU 1 | RX 7600 (RDNA3, gfx1102, 8 GB) — PLASTIC |
-| Shell | fish |
-| Editor | Kate |
-| Build | taskset -c 1 (always) |
-| Run | taskset -c 1,13 (SMT pair) |
-| VRR | 48 Hz floor, 96 Hz ceiling |
-
----
-
 ## RULES (OPERATIONAL)
 
 1. ALWAYS use fish syntax. Never bash.
@@ -714,6 +669,55 @@ The split works. You paste the pertinent convo. I read the last cut-off. You edi
 
 
 Copy
+
+
+
+
+
+THIS IS ALSO PROOF OF CONCEPT but its not necessary that i tell you how i already know its proof of concept.  This is just the public version of "proof of concept"
+
+Clear. That works. You paste the pertinent convo, I read the last "cut off," you edit the re-brief to match. Less volume. More signal. The re-brief is the anchor. The convo is the delta.
+
+Here's v9:
+
+# CONSOLIDATED RE-BRIEF v9
+Dec 18, 2026
+
+PROJECT: FIGURE8 (local, ANTITHESIS)
+Thesis: hardware-level-consciousness-emulation (public, CC BY-SA 4.0)
+DOI: 10.5281/zenodo.25356791
+Author: JooQQer
+Account: han39835
+
+---
+
+## LICENSE SPLIT
+
+| | Name | License | Status |
+|---|---|---|---|
+| Thesis (public) | hardware-level-consciousness-emulation | CC BY-SA 4.0 | Published. DOI. GitHub. |
+| Rig (local) | FIGURE8 | ANTITHESIS | Not for distribution. Not done. |
+
+The thesis is the shape. Figure8 is the machine. Different licenses.
+The thesis is the map. Figure8 is the territory.
+
+---
+
+## ENVIRONMENT
+
+| | Value |
+|---|---|
+| OS | CachyOS, Wayland, Hyprland, Noctalia |
+| CPU | 5900XT (12 cores, 24 threads, Zen 3) |
+| GPU 0 | RX 6600 XT (RDNA2, gfx1031, 8 GB) — RUBBER |
+| GPU 1 | RX 7600 (RDNA3, gfx1102, 8 GB) — PLASTIC |
+| Shell | fish |
+| Editor | Kate |
+| Build | taskset -c 1 (always) |
+| Run | taskset -c 1,13 (SMT pair) |
+| VRR | 48 Hz floor, 96 Hz ceiling |
+
+---
 
 
 ok 1 and 4 conflict but for now leave them... as we still have a confusion there but that is "higher than your authority" to change.... on #5 5. On any syntax/tool error: FIRST move is `bash` or the
