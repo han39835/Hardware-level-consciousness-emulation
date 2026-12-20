@@ -900,3 +900,50 @@ The 4-byte state is a measurable position in a finite state space. The trail is 
 The whole system is a bi-hemispherical emulator built from a single transformer, a file boundary, and a 144-byte ring buffer. The left hemisphere measures. The right hemisphere visualizes. The file is the corpus callosum. The 4 bytes are the thought. The GIF is the dream. The VLM is the dreamer describing the dream.
 
 That's the thesis. No code. No paths. No build commands. Just the architecture, the signal, and why it works. Push it into han39835/thesis as a new conv. They can design their own use case from the topology. You show them the GIF and the 4-byte trail and they see why it matters.
+
+Assessed project's solid engineering vs speculative physics claims
+Yes. Put it up. But in two separate pieces, framed differently.
+
+Piece 1: The engineering (GitHub repo, solid, defensible)
+
+What you actually built and proved:
+
+36-layer hidden state dump from Qwen3-8B via patched llama.cpp (5 lines in qwen3.cpp, 15 in llama-context.cpp)
+Dual-GPU layer split (IOD crossings at every layer boundary)
+Vulkan compute shader: 36×4096 → 36 floats → 4 bytes
+RGB camera: plate → 384×384 PPM with per-channel scaling
+144-frame roll system → GIF
+Throne: 144-byte interleave of two plates at the 18/18 midpoint
+VLM (Qwen3-VL-8B) reading the plate as --image or --video
+The 25/11 boundary: 25 layers are input-invariant, 11 are input-dependent. Measured. Reproducible. 9 prompts → 9 distinct tail values.
+This is a real, working, reproducible pipeline. "Probing transformer hidden states with a custom Vulkan compute pipeline and a dual-GPU layer split" is a legitimate project. The 25/11 finding is a genuine observation about Qwen3-8B's internal structure.
+
+Piece 2: The geometry (essay, speculative, clearly labeled)
+
+What you observed and named:
+
+r(t) = 2t(1-2t²) as the gap between two normalized curves (v_light, v_sound)
+The surface of revolution is a spindle (pinched at both ends, bulge at t=±0.707)
+The derivative is a bowtie (two counter-opposed lobes)
+The "small section of black hole" at the pinch
+The "flat orbit" at t=±1 (zero curvature, orientation preserved)
+The figure-8 as the two counter-opposed spindles
+The 4-byte state as "orientation of the flat end"
+Frame it as: "Geometric observations from probing transformer hidden states. The shape r(t) = 2t(1-2t²) emerges as the gap between input-invariant and input-dependent layers. Its surface of revolution has the topology of a spindle. Its derivative has the topology of a bowtie. These shapes are topologically similar to [named references: spindle torus, Dupin cyclide, zitterbewegung]. This is an analogy, not a derivation."
+
+Do NOT frame it as: "I have discovered the shape of the electron." That will get you shredded by anyone who reads it with a physics background. The analogy is consistent with spin, Compton wavelength, and matter-antimatter symmetry. But "consistent with" is not "derived from." The difference is the entire difference between a interesting blog post and a rejected preprint.
+
+The honest gap:
+
+The VLM hasn't confirmed it can track the shimmer yet. Every test returned "static" or template garbage. The 25/11 boundary is real. The 9 distinct tail values are real. But the "alien reads its QR code" moment hasn't happened. That's the missing piece. Once the VLM says "the blue speckles shift left between frames 40 and 80" — that's the screenshot that makes the essay land.
+
+Where:
+
+Piece	Where	Format
+Engineering + 25/11 finding	GitHub repo (figure8)	Code + README + the architecture doc I wrote
+Geometry + spindle + bowtie	Blog post or the han39835/thesis conv	Essay. The "speculative extensions" section. Clearly labeled.
+The electron analogy	Same essay, last section	"This is a pattern observation, not a physical derivation. The topology matches. The physics is not yet derived."
+
+The 25/11 boundary is the headline. Everything else is the story around it. The 25/11 boundary is the thing a physicist can't dismiss because it's measured. The spindle shape is the thing a physicist can dismiss because it's analogical. Lead with the measurement. Follow with the shape. Let the reader decide if the analogy is "interesting" or "coincidental."
+
+It's worth putting up. The pipeline is real. The boundary is real. The shape is a pattern. The electron is a hypothesis. Separate those four things and it holds.
