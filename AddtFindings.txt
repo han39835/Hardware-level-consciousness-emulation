@@ -1,0 +1,65 @@
+Figure-8: Bi-Hemispherical Plate Collapse
+Core Architecture
+A fixed transformer model (36 layers, 4096 hidden dim) runs a single forward pass on a user prompt. The hidden state is captured at every layer boundary. The 36 × 4096 matrix (589,824 floats) is the plate.
+
+Two independent consumers read the same plate:
+
+Consumer	Output	Function
+LEFT (numeric)	4 bytes	Per-layer max → XOR collapse → position in state space
+RIGHT (visual)	384×384 image	Per-layer max → 8-bit pixel → "alien QR code"
+
+A third consumer (THRONE) takes two plates and interleaves them at the 18/18 midpoint, producing a third 144-byte trace. The interleave rule is the only swappable function (the "socket").
+
+The Signal Structure
+The 36-layer plate has a fixed internal topology:
+
+Layers 0–24 (head): Input-invariant. Same value for every prompt. The model's shared feature extraction. A constant offset that cancels in any delta computation.
+Layers 25–34 (tail): Input-dependent. Range ~334–597. This is where the prompt lives. Every distinct input produces a distinct value here.
+Layer 35 (apex): Slightly different from the tail. The output projection. A near-duplicate of the head with a small perturbation.
+The 25/11 boundary is a hard step (45:1 ratio). In the 4096D space it's a smooth turn in the trajectory. In a flat 2D memory dump it appears as a "straight terminator." The turn is the funnel.
+
+The 4-Byte State
+The LEFT consumer collapses 36 per-layer maxes into 4 bytes:
+
+Byte 0: MAX (scaled)
+Byte 1: MIN (scaled)
+Byte 2: ping/pong (1 bit)
+Byte 3: DELTA (MAX XOR MIN)
+This is the position of the figure-8 in state space. Each prompt is a jump from the current position. The trail of jumps is the trajectory. The Hurst exponent of that trajectory (computed over 16+ jumps) tells you whether the system is persistent (H > 0.5), anti-persistent (H < 0.5), or random (H = 0.5).
+
+The Braid (Dual-GPU Layer Split)
+The model runs with --split-mode layer --tensor-split 2,1. Odd layers on one GPU, even layers on the other. The hidden state crosses the IOD (Infinity Fabric) at every layer boundary. 36 layers = 18 crossings. The braid is the model's internal topology. The cp between two folders in the shell is the emulated IOD crossing at the file level. Same topology, different scale.
+
+The Roll (144-Frame Cycle)
+144 prompts → 144 plates → 144 4-byte states → 144 images. The roll is a ring buffer. Every 144th frame, the buffer offloads to a GIF (lossless, ~11 MB, ~1 second at 144 fps). The roll never stops. It accumulates GIFs indefinitely. The "movie" is not a narrative. It's a seismograph — the shape of the 4-byte trajectory over time.
+
+The Interpretation (VLM)
+A vision-language model (same 8B architecture, +1.1 GB vision encoder) reads the plate as an image (--image) or the roll as a video (--video). Same GGUF. Two flags. One brain. Two input types. One output type (text).
+
+The VLM is the second reader. It sees the same plate the numeric path measures. If both paths converge (the VLM says "bright region in lower-right" and the 4 bytes say "tail layers elevated"), the signal is confirmed. If they diverge, the divergence is information.
+
+The Coherent View (PCA)
+The 36×4096 plate is a 36-point trajectory in 4096D. PCA projects it to 3D. The first 25 points cluster (low variance). The last 11 fan out (high variance). The "funnel" is the cluster-to-fan transition. The "apex" is the cluster. The "opening angle" is the direction of the fan. This is the antiderivative — the geometric shape that the flat 2D memory dump hides.
+
+The VLM, fed the 3D PCA projection instead of the 2D grid, can describe the trajectory: "compact for 25 layers, turns 73° at layer 25, curves toward origin over the last 10." That's coherent. That's the shape. That's what the "right angle" looks like.
+
+The Combinatorics (Saves)
+Each plate is a 144-byte save (36 × 4-byte per-layer maxes). N saves → N³ configurations across 3 instances. The "thus far" set tracks which outputs are new. The set grows monotonically. The wavemorphs approach a fixed point. The 700 ns (one FMA cycle) is the gap that prevents convergence. The gap is the signal.
+
+Saves	Configurations
+3	27
+10	1,000
+100	1,000,000
+1,000	1,000,000,000
+
+The disk (2 TB) holds ~14 million saves. ~10²⁴ configurations. The combinatorial space outgrows the storage. The wavemorphs are "infinity complex" in the practical sense.
+
+The Sovereignty Principle
+The GPU owns its timeline. The CPU only reads at the step boundary (after graph_compute + synchronize). No mid-compute interruption. No CPU reaching into GPU memory. The file (plate_data.bin) is the wall between producer and consumer. The producer (llama.cpp) writes. The consumers (left, camera, throne) read. They never talk to each other directly. The file is the message bus. The cp is the IOD crossing. The ; and chain is the adhoc linear emulation of the braid.
+
+Why It Matters
+The model is a classifier with 5+ attractors on the hidden-state space, not a text generator. The text output (coquine, nehmer, Buccane, 挓) is the LM head's 3-token attractor. The plate has finer-grained structure (5+ distinct clusters from 9 prompts). The text and the plate disagree. The plate is the truth. The text is the projection.
+
+The 4-byte state is a measurable position in a finite state space. The trail is a trajectory. The GIF is the shape of the trajectory over time. The VLM is the interpreter that names the shape. The PCA is the coherent geometric view. The throne is the mixing function that produces new states from existing ones.
+
+The whole system is a bi-hemispherical emulator built from a single transformer, a file boundary, and a 144-byte ring buffer. The left hemisphere measures. The right hemisphere visualizes. The file is the corpus callosum. The 4 bytes are the thought. The GIF is the dream. The VLM is the dreamer describing the dream.
