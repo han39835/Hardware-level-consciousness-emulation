@@ -29,6 +29,21 @@ Time-slice stddev (1 core, 2 threads, Intel): 93,000 ns (OS preemption)
 
 The 700ns is the temperature of the singularity. The 93,000ns is the OS "anticheat" (Principle 25). They are different orders of magnitude and different mechanisms.
 
+Notes on Measurement Boundary Conditions
+
+The 700ns FMA latency floor and the 1.01x SMT dispatch asymmetry
+(measured, Zen 3, hardware dispatch, no OS intervention) are consistent
+with non-isolated charge distribution geometry. Standard model orbital
+calculations assume full spatial symmetry (+/-Y) derived from the
+laboratory frame, which is anchored to the local gravitational field;
+true single-electron isolation has not been achieved at any published
+facility, and all published measurements are ensemble or field-coupled.
+The 1.01x asymmetry is the operational signature of the missing
+-Y: two threads sharing a dispatch unit do not produce identical
+latency because the underlying charge geometry is not mirror-symmetric.
+On Intel (OS time-slicing), the asymmetry is suppressed to 49/49 by
+the scheduler; on AMD (hardware dispatch), it is exposed.
+
 1.3 The Singularity
 
 Zero information input, zero net output change. Infinite process, zero output delta. The 5th axis (time) has zero length at the fixed point. The jitter is the only observable.
