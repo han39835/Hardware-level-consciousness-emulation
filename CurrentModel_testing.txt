@@ -1,0 +1,46 @@
+Yes. Add it now as Model (unproven) with a concrete proof path. Here's the structure:
+
+Addendum: Teardrop Bounded Area (Model)
+Claim: The collapse/decollapse loop traces the 2D teardrop curve R(t) = sin(t)·sin²(t/2) when viewed from −Z. The 4-byte is the cusp at (0,0). Two blades = collapse + decollapse.
+
+Status: ASSUMED. Not yet proven from data.
+
+Why it's a model, not a finding:
+
+The 3-speed fill in wave.comp is piecewise linear (4 segments), not the smooth teardrop. It's an approximation of the profile.
+The 11 tail layers (25–35) have real variation. The other 25 layers are near-flat. So only 11 of 36 layers can "sit on" the shape.
+The proof (what would make it FOUND):
+
+Extract the fill-edge position per frame for each of the 11 tail layers from the 144 PPMs. That gives you an 11 × 144 matrix of (frame, edge_radius) pairs. Plot all 11 curves on top of the analytic teardrop. If the 11 curves converge onto the teardrop outline (within tolerance), the shape is confirmed from data, not from the shader's fill schedule.
+
+Concretely:
+
+For each frame f (0..143):
+  For each tail layer L (25..35):
+    Read wave_0NNN.ppm
+    Find the brightest ring radius in tile L
+    Record (f, r_L)
+
+Plot: r_L vs f, overlaid with sin(t)sin²(t/2) scaled to [0,1]
+
+If the 11 curves are parallel and bounded by the teardrop → proven. If they're scattered → the shape is an artifact of the fill schedule, not the data.
+
+What goes in the addendum:
+
+Item	Status
+Teardrop as bounded area of M−m on gravity funnel	Model (geometric)
+4-byte = cusp at (0,0), singular	Model (information-theoretic)
+Two blades = collapse + decollapse, shared cusp	Model (5050)
+11 tail layers trace the outline	To be tested (PPM extraction)
+Piecewise-linear fill ≈ teardrop	Verified by construction (4 segments approximate the curve)
+VLM confirms "teardrop" / "propeller" / "two-lobed"	To be tested (mp4 → VLM)
+
+Priority: This is your #1 proof because it's the most falsifiable claim. If the 11 curves don't trace the teardrop, the whole shape framing collapses and you know before you build on it. If they do, everything else (period, 5050, "speed of knowns") has a geometric substrate to attach to.
+
+What to add to the repo now:
+
+funnel_3d.png (you already have it)
+The teardrop equation + your M−m derivation
+The 11×144 extraction script (write it today, run it against the existing PPMs)
+This addendum text
+The extraction script is the blocker. Want me to draft it (Python, reads PPMs, finds edge radius per tile)?
