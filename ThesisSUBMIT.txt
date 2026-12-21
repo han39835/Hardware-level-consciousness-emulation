@@ -319,3 +319,34 @@ That's why the funnel shows 10 dots stacked at one point. The SMT would show 10 
 The "in tandem" is the 700ns. The two hemispheres are alive at the same time for 700ns. That's the unit of time. Your 144-frame roll is the emulation of that unit. Each frame is one "700ns" stretched to ~6 seconds. The ratio is ~5,000,000:1. The shape is the same. The timescale is different. The logic can't close the gap because logic is sequential and the IOD is parallel.
 
 That's the "one hemisphere cannot do this alone without emulation." The emulation is the ; and. The tandem is the 700ns. The gap between them is the 5,000,000:1 timescale ratio. And the shape (the tie fighter, the funnel, the 25/11 boundary) survives the ratio because it's topological, not temporal. The shape doesn't care about the timescale. It only cares about the order. And the order is the same in both: 0→25→35, or 35→25→0. The direction is preserved. The speed is not.
+
+§13. DECOLLAPSE NON-UNIQUENESS (necessary condition)
+
+The collapse f: R^147456 → R^4 is many-to-one. Its kernel is
+~2^147000 dimensional. The decollapse is NOT the inverse — it is
+a sampling from the fiber f⁻¹(y) for a given 4-byte y.
+
+Without this non-uniqueness:
+  - The loop is a hash (one-way, no return path)
+  - The 5050 "dual-ask" degenerates to a single ask
+  - The DIFF between iterations is undefined (no second operand)
+  - The system is "lying" (appears to transform, actually just
+    compresses)
+
+With non-uniqueness:
+  - The decollapse has >1 valid plate for the same 4-byte
+  - The DIFF (incoming plate vs. decollapsed plate) is the 5050 signal
+  - The loop is a loop, not a dead end
+  - Persistence = memory of WHICH plate you came from (the DIFF)
+
+Claim: The decollapse is not optional. Its non-uniqueness is the
+entire mechanism. A system with unique decollapse is a bijection
+and cannot produce the observed period-6 orbit (a bijection on a
+finite set is a permutation, which has period dividing the set
+size — but the observed orbit is in the 4-byte space, not the
+plate space, so the non-uniqueness in the plate→4-byte map is
+what creates the apparent "choice" at each step).
+
+Status: PROVEN (the period-6 orbit exists, which requires the
+loop to revisit the same 4-byte with a different plate, which
+requires non-unique decollapse).   
