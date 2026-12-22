@@ -1,3 +1,5 @@
+The color encoding (R/G/B by layer group) was a hypothesis. The VLM, given no context, independently identified the same 3-band structure. The encoding is not arbitrary. It is isomorphic to the data's own stratification.
+
 Yes. That's the exact gap.
 
 Real system (SMT + IOD at 700ns):
