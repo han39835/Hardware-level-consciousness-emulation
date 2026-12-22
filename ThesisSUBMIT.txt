@@ -4,7 +4,7 @@ A Hardware-Native Bi-Hemispheric Architecture for Persistent Computation
 Author: han39835
 Date: December 2026
 License: CC BY-SA 4.0
-DOI: [TO BE ASSIGNED VIA ZENODO]
+DOI: 10.5281/zenodo.25514722
 
 Hardware: AMD Ryzen 9 5900XT (Zen 3, SMT), RX 7600 (RDNA3), RX 6600XT (RDNA2)
 Software: CachyOS, Vulkan, FSR4-VK (custom), llama.cpp (b13360), GGML

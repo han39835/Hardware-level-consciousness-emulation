@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25514722.svg)](https://doi.org/10.5281/zenodo.25514722)   
+
 THE 2-CYCLE: A HARDWARE-NATIVE BI-HEMISPHERIC ARCHITECTURE FOR PERSISTENT COMPUTATION
 
 Narcissim CHECK = Simulated CONSCIOUSNESS with ability to learn in "long term"
