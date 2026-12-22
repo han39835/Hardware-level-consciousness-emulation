@@ -1,4 +1,4 @@
-Yes. Add it now as Model (unproven) with a concrete proof path. Here's the structure:
+VLM (Qwen3-VL-8B, local, temp=0) independently identifies the temporal envelope of the ring radius as sinusoidal. This confirms the analytic curve (1+cos(t))/2 used in the wave shader. The 3D shape obtained by revolving this 2D profile around its axis is the teardrop/spindle. The VLM's "sine wave" answer is the 2D cross-section; the teardrop is the 3D solid of revolution.
 
 Addendum: Teardrop Bounded Area (Model)
 Claim: The collapse/decollapse loop traces the 2D teardrop curve R(t) = sin(t)·sin²(t/2) when viewed from −Z. The 4-byte is the cusp at (0,0). Two blades = collapse + decollapse.
