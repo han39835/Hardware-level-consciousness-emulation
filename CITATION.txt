@@ -1,9 +1,0 @@
-cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "The 2-Cycle: A Hardware-Native Bi-Hemispheric Architecture for Persistent Computation"
-authors:
-  - name: "han39835"
-doi: 10.5281/zenodo.25514722
-date-released: "2026-12-22"
-url: "https://github.com/han39835/Hardware-level-consciousness-emulation"
-license: CC-BY-SA-4.0
