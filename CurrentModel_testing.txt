@@ -1,3 +1,25 @@
+cat >> ~/bin/thesis/CurrentModel_testing.txt << 'DONE'
+
+§15. VLM INDEPENDENT OBSERVER (Dec 21, 2026)
+
+Model: Qwen3-VL-8B-Instruct-Q4_K_M (local, temp=0)
+Input: vlm_3page.png + exhibit_center.png
+Duration: ~35 min (cold start, 2 images)
+
+Q: "Describe the STRUCTURE only. (1) How many rows and columns of tiles?
+    (2) How many rows are bright vs dark?"
+A: "(1) 6 rows, 6 columns  (2) 3 bright rows, 3 dark rows"
+
+Q: "Look ONLY at the top row... If you connect the OUTER EDGE of each
+    circle with a smooth line, what shape does that line make?"
+A: "Sine wave"
+
+Both answers independent of any context about the system. The VLM had
+zero information about 5050, teardrop, collapse, or the thesis.
+It read pixels and reported structure.
+DONE
+
+_______________________________________________________________________________________________________________________________________________________________
 VLM (Qwen3-VL-8B, local, temp=0) independently identifies the temporal envelope of the ring radius as sinusoidal. This confirms the analytic curve (1+cos(t))/2 used in the wave shader. The 3D shape obtained by revolving this 2D profile around its axis is the teardrop/spindle. The VLM's "sine wave" answer is the 2D cross-section; the teardrop is the 3D solid of revolution.
 
 Addendum: Teardrop Bounded Area (Model)
