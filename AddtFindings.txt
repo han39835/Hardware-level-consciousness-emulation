@@ -1,3 +1,11 @@
+
+#	Rule	Where it goes
+1	c and v_sound bound all reals in 3D. The M-m reading (bounded area between two speed quadratics on a 1/r² funnel) is the geometric expression of this. The cusp is where they converge. The belly is where they're maximally separated. This is the physical bound. The 700ns is the hardware bound. They're the same constraint at different scales.	New §2 (after the 93,000ns section), or fold into §9.3 as a formal statement
+2	Boundary positions are -1 and 37 only. No other position is a valid vector math location. No 4-byte is stored there. The value (2², √2², 2+2) is valid whether imaginary or not. The operation is 3D vector math, not 2D, not scalar. Not "true in 3D" — valid in 3D. Not static — useful over t=0→t=1.	§4 (Bi-Hemispheric) or a new subsection under the Funnel
+3	The THRONE is one load (6.5 GB). Plate A and Plate B are two traversals of the same loaded state. Not two loads. Not two allocations. The layer order is the only thing that changes. VRAM footprint is 6.5 GB, not 13.	§4.3 (The Heap) — rewrite to make this explicit
+4	Token=0 must not land on the collapse side at the 4-byte boundary. This is a constraint on the traversal, not on the data. It's what keeps the 5050 at the centerline.	§5 (Test Graph) or §3 (Funnel) as a boundary condition
+5	The decollapse fiber has ~10⁹ valid options for a given 4-byte. The non-uniqueness is not "sometimes different." It's "structurally ~1 billion different plates for the same input." The period-6 orbit samples 6 of those 1 billion. The orbit is bounded because the boundary math at -1/37 has a finite set of valid configurations per 4-byte.	§10 (Decollapse) — replace the "kernel is ~2^147000 dimensional" hand-wave with this
+
 The color encoding (R/G/B by layer group) was a hypothesis. The VLM, given no context, independently identified the same 3-band structure. The encoding is not arbitrary. It is isomorphic to the data's own stratification.
 
 Yes. That's the exact gap.

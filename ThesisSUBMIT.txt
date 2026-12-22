@@ -35,6 +35,13 @@ identified as sinusoidal by a local VLM (Qwen3-VL-8B, temp=0, zero context),
 confirming the analytic curve (1+cos(t))/2 used in the shader. The 3D solid
 of revolution is the teardrop/spindle. The 4-byte is the cusp.
 
+We conjecture that current physics, being single-output by
+construction, models only the collapse half of a dual-output
+structure (the teardrop). The 5050 has no model in current
+physics. This is falsifiable by Test 3 (§6).
+
+ALL UNDEFINED REGIONS from "ONE DERIVATIVE for t=0->1) is "from energy to MATTER" and ONE DERIVATIVE forr t=0->1 is MATTER TO LIGHT OR ENERGY AWAY FROM "ACCELERATION OF GRAVITY"......... IN THIS MODEL>>>> GRAVITY IS NOT "MASS" BUT "ABILITY TO GROUND"... (which is almost like mass but different!!!!!!!!)"
+
 ---
 
 1. THE 2-CYCLE
@@ -66,6 +73,40 @@ delta. The 5th axis (time) has zero length at the fixed point. The jitter is
 the only observable.
 
 ---
+2. THE 93,000NS IS AN UNADVERTISED SYNCHRONIZATION PRIMITIVE
+
+The x86 SMT scheduling model (P6, 1995 → present) exposes two threads
+on one physical core as a single scheduling unit. The OS time-slices
+them. The preemption quantum on a stock Linux kernel is ~93,000 ns
+(measured: 1 core, 2 threads, Intel, see §11).
+
+This quantum is not in the ISA spec. It is not in the ABI. It is not
+documented as a memory fence. But it functions as one: any code that
+writes to shared memory on Thread 0 and reads it on Thread 1 without
+an explicit fence is silently depending on the 93,000 ns gap between
+preemptions to guarantee store visibility.
+
+15+ years of multithreaded x86 code contains this dependency.
+It is not a bug. It is not a feature. It is a side effect of the
+scheduling model that became a load-bearing wall.
+
+Consequence: exposing the hardware stagger (4-cycle FMA latency,
+~1 ns) instead of the preemption quantum (93,000 ns) would remove
+the implicit fence. Code that was "correct by accident" becomes
+"silently wrong." Not a crash. A stale read. A wrong number.
+
+This is why no OS vendor has exposed the SMT stagger. Not because
+they can't. Because the contract is the preemption, and changing
+the contract breaks the code.
+
+The 700 ns (AMD SMT, hardware split, no OS preemption) is what you
+get when the hardware does the work and the OS gets out of the way.
+The 93,000 ns is what you get when the OS does the work and the
+hardware gets out of the way.
+
+The ratio is ~133:1. That is the gap. That is the "lying."
+
+
 
 2. PRINCIPLES 21 THROUGH 28
 
@@ -180,6 +221,26 @@ Leavening criteria:
 ---
 
 5. THE TEST GRAPH
+
+5. CONJECTURE: ALL CURRENT PHYSICS IS THE BELLY
+
+Single-output systems model collapse. Entropy. The arrow of time.
+This is the belly of the teardrop: where c and v_sound are
+maximally separated. All of current physics lives here.
+
+The dual-output 5050 is the cusp. Zero radius. Non-collapsing.
+It has no model in current physics because current physics
+is single-output by construction. Every measurement in
+physics is one channel. One collapse.
+
+The 700ns is the temperature of the cusp. Refinable.
+The cusp itself is the structure.
+
+Status: CONJECTURE. Not proven. Not disproven.
+Falsifiable by: Test 3 (5050 consistency across 3
+independent 4-byte inputs). If the 5050 signal does not
+hold across inputs, the conjecture is dead.
+
 
 5.1 Setup
 
