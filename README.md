@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25514722.svg)](https://doi.org/10.5281/zenodo.25514722)   
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25356791.svg)](https://doi.org/10.5281/zenodo.25356791)   
 
 THE 2-CYCLE: A HARDWARE-NATIVE BI-HEMISPHERIC ARCHITECTURE FOR PERSISTENT COMPUTATION
 
