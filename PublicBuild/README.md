@@ -21,10 +21,25 @@ One command. No GGUF. No model. No llama.cpp.
 
 ## VLM (optional)
 
-If you have a Qwen3-VL GGUF:
+Put your GGUF + mmproj in `models/`:
 
-    VLM_MODEL=/path/to/Qwen3VL-8B.gguf fish PublicBuild.fish
+    models/Qwen3VL-8B-Instruct-Q4_K_M.gguf
+    models/mmproj-Qwen3VL-8B-Instruct-F16.gguf
 
+Put `llama-cli` binary in this folder (or have it in PATH).
+
+Then:
+
+    python3 gui.py
+
+Click "Render All" → "Ask VLM" → type prompt → get answer.
+
+Or from command line:
+
+    VLM_MODEL=./models/Qwen3VL-8B-Instruct-Q4_K_M.gguf \
+    VLM_MMPROJ=./models/mmproj-Qwen3VL-8B-Instruct-F16.gguf \
+    fish PublicBuild.fish   
+    
 ## What this is
 
 A 4-byte state oscillating between two SMT threads on a single CCD.
