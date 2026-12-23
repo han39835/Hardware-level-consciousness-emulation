@@ -1,0 +1,79 @@
+#version 450
+
+layout(push_constant) uniform WaveParams {
+    float fill;       // 0..1, wave front position
+    float frame;      // 0..143
+    float ramp;       // 0.04 (sharp edge width)
+    uint  layer;      // 0..35
+    float analytic;
+   } params;
+
+layout(set=0, binding=0) readonly buffer Plate { float data[]; };
+layout(set=0, binding=1) writeonly buffer Output { uint pixels[]; };
+
+void main() {
+    uint layer = params.layer;
+
+    // tile-local position (320x180 tile)
+    uint px = gl_GlobalInvocationID.x;
+    uint py = gl_GlobalInvocationID.y;
+
+    // map back to 64x64 data index
+
+    uint data_x = px * 64u / 320u;
+    uint data_y = py * 64u / 180u;
+    uint data_idx = data_y * 64u + data_x;
+
+    // radial distance from tile center
+    float tx = float(px) - 160.0;
+    float ty = float(py) - 90.0;
+    float dist = length(vec2(tx, ty)) / 90.0;
+
+    // wave brightness
+    float brightness = clamp(1.0 - ((dist - params.fill) / params.ramp) * ((dist - params.fill) / params.ramp), 0.0, 1.0);
+
+    // color by layer group
+    vec3 color;
+    if (layer < 12)       color = vec3(1.0, 0.2, 0.2);
+    else if (layer < 25)  color = vec3(0.2, 0.85, 0.2);
+    else                  color = vec3(0.2, 0.2, 1.0);
+
+    // plate data
+    float val = data[layer * 4096 + data_idx];
+    float alpha = 0.3 + 0.7 * clamp(val / 22000.0, 0.0, 1.0);
+
+    // output
+    uint r = uint(color.r * brightness * 255.0);
+    uint g = uint(color.g * brightness * 255.0);
+    uint b = uint(color.b * brightness * 255.0);
+    uint a = uint(alpha * 255.0);
+
+    // data glow
+    float glow = clamp((val + 4331.0) / 26403.0, 0.0, 1.0);
+    r = max(r, uint(color.r * glow * 255.0));
+    g = max(g, uint(color.g * glow * 255.0));
+    b = max(b, uint(color.b * glow * 255.0));
+
+    // analytic ring
+    float a_dist = abs(dist - params.analytic);
+    float a_ring = 1.0 - smoothstep(0.0, 0.03, a_dist);
+
+    if (params.frame < 72.0) {
+        float pos = params.analytic;
+        r = max(r, uint(a_ring * 255.0));
+        g = max(g, uint(a_ring * pos * 255.0));
+        b = max(b, uint(a_ring * pos * 255.0));
+    } else {
+        float pos = params.analytic;
+        r = max(r, uint(a_ring * pos * 255.0));
+        g = max(g, uint(a_ring * pos * 255.0));
+        b = max(b, uint(a_ring * 255.0));
+    }
+    a = max(a, uint(a_ring * 255.0));
+
+    // output position (6x6 grid, 320x180 per tile)
+    uint out_x = (layer % 6) * 320 + px;
+    uint out_y = (layer / 6) * 180 + py;
+    pixels[out_y * 1920u + out_x] = (a << 24) | (b << 16) | (g << 8) | r;
+}
+

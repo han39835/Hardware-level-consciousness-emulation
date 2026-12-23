@@ -1,0 +1,27 @@
+#version 450
+layout(local_size_x = 256) in;
+
+layout(binding = 0) buffer Plate { float data[]; } plate;
+layout(binding = 1) buffer OutBuf { float vals[]; } result;
+
+shared float s_val[256];
+
+void main() {
+    uint layer = gl_WorkGroupID.x;
+    uint base  = layer * 4096;
+    uint tid   = gl_LocalInvocationID.x;
+
+    float local_max = -1e30;
+    for (uint i = tid; i < 4096; i += 256)
+        local_max = max(local_max, plate.data[base + i]);
+
+    s_val[tid] = local_max;
+    barrier();
+    for (uint s = 128; s > 0; s >>= 1) {
+        if (tid < s && s_val[tid] < s_val[tid + s]) s_val[tid] = s_val[tid + s];
+        barrier();
+    }
+
+    if (tid == 0)
+        result.vals[layer] = s_val[0];
+}
