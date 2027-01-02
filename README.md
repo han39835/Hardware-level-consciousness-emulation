@@ -18,7 +18,7 @@ A Hardware-Native Bi-Hemispheric Architecture for Persistent Computation
 
 Support Open Source Research
 
-*BTC - 3GBkD343fLAzMugJpEf78p91suWmnmJ4to
+*BTC - 3GBkD343fLAzMugJpEf78p91suWmnmJ4to                                  
 *ETH - 0x440974136eBF972622A8FAE9486B55233f6A1811
 
 # fish buildall.fish
