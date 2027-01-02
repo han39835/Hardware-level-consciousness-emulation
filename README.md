@@ -17,6 +17,7 @@ A Hardware-Native Bi-Hemispheric Architecture for Persistent Computation
 > corpus callosum. All code in this tree. Reproducible on Zen 3 + RDNA2/3.
 
 Support Open Source Research
+
 ETH - 0x440974136eBF972622A8FAE9486B55233f6A1811
 BTC - 3GBkD343fLAzMugJpEf78p91suWmnmJ4to
 
