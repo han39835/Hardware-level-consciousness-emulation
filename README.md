@@ -18,8 +18,12 @@ A Hardware-Native Bi-Hemispheric Architecture for Persistent Computation
 
 Support Open Source Research
 
-ETH - 0x440974136eBF972622A8FAE9486B55233f6A1811
 BTC - 3GBkD343fLAzMugJpEf78p91suWmnmJ4to
+ETH - 0x440974136eBF972622A8FAE9486B55233f6A1811
+
+fish buildall.fish
+diagnose8
+./figure8
 
 ## HEADLINE RESULT (Test 0 — Substrate Divergence, 2026-12-27)
 
